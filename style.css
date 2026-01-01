@@ -1,0 +1,126 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e5128 0%, #2d6a4f 100%);
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .game-board {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .stock-waste {
+            display: flex;
+            gap: 20px;
+        }
+
+        .foundation {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tableau {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .pile {
+            position: relative;
+            width: 100px;
+            min-height: 140px;
+        }
+
+        .card {
+            width: 100px;
+            height: 140px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 8px;
+        }
+
+        .card::before {
+            content: attr(data-rank);
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--card-color);
+        }
+
+        .card::after {
+            content: attr(data-suit);
+            font-size: 48px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+        }
+
+        .card.red {
+            --card-color: #dc143c;
+        }
+
+        .card.black {
+            --card-color: #000;
+        }
+
+        .card.back {
+            background: linear-gradient(135deg, #1a5490 0%, #2d7bc7 100%);
+        }
+
+        .card.back::before,
+        .card.back::after {
+            display: none;
+        }
+
+        .card.back {
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,.1) 10px, rgba(255,255,255,.1) 20px),
+                repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,255,255,.1) 10px, rgba(255,255,255,.1) 20px);
+        }
+
+        .placeholder {
+            width: 100px;
+            height: 140px;
+            border: 3px dashed rgba(255,255,255,0.3);
+            border-radius: 8px;
+        }
+
+        .pile .card {
+            position: absolute;
+        }
+
+        .pile .card:nth-child(2) { top: 30px; }
+        .pile .card:nth-child(3) { top: 60px; }
+        .pile .card:nth-child(4) { top: 90px; }
+        .pile .card:nth-child(5) { top: 120px; }
+        .pile .card:nth-child(6) { top: 150px; }
+        .pile .card:nth-child(7) { top: 180px; }
+        .pile .card:nth-child(8) { top: 210px; }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+    
